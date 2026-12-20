@@ -3,14 +3,14 @@ const DATA = {
   handles: "n3d06 · 3ky4r0",
   avatar: "https://github.com/n3d06.png",
   links: [
-    { name: "Steam", sub: "id/n3d06", url: "https://steamcommunity.com/id/n3d06/", icon: "steam" },
+    { name: "Facebook", sub: "nguyenminhduy10102006", url: "https://facebook.com/nguyenminhduy10102006", icon: "facebook" },
     { name: "FACEIT", sub: "players/3ky4r0", url: "https://faceit.com/vi/players/3ky4r0", icon: "faceit" },
     { name: "GitHub", sub: "n3d06", url: "https://github.com/n3d06", icon: "github" },
-    { name: "X", sub: "@Duy1022202", url: "https://x.com/Duy1022202", icon: "x" },
+    { name: "Pinterest", sub: "nguyenminhduy10102006", url: "https://pinterest.com/nguyenminhduy10102006/", icon: "pinterest" },
+    { name: "Steam", sub: "id/n3d06", url: "https://steamcommunity.com/id/n3d06/", icon: "steam" },
     { name: "Telegram", sub: "nguyenminhduy10102006", url: "https://t.me/nguyenminhduy10102006", icon: "telegram" },
     { name: "TikTok", sub: "@minhduy_1010", url: "https://tiktok.com/@minhduy_1010", icon: "tiktok" },
-    { name: "Facebook", sub: "nguyenminhduy10102006", url: "https://facebook.com/nguyenminhduy10102006", icon: "facebook" },
-    { name: "Pinterest", sub: "nguyenminhduy10102006", url: "https://pinterest.com/nguyenminhduy10102006/", icon: "pinterest" }
+    { name: "X", sub: "@Duy1022202", url: "https://x.com/Duy1022202", icon: "x" }
   ]
 };
 
@@ -41,7 +41,7 @@ function applyTheme(theme) {
     .map(
       (item) => `
         <a class="cell" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
-          <img src="https://cdn.simpleicons.org/${encodeURIComponent(item.icon)}/${iconHex}" width="16" height="16" alt="" loading="lazy" />
+          <img src="https://cdn.simpleicons.org/${encodeURIComponent(item.icon)}/${iconHex}" width="20" height="20" alt="" loading="lazy" />
           <span class="cell-text">
             <span class="cell-name">${esc(item.name)}</span>
             <span class="cell-sub">${esc(item.sub)}</span>
