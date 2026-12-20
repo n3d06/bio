@@ -77,14 +77,3 @@ lightQuery.addEventListener("change", () => {
     applyTheme(getCurrentTheme());
   }
 });
-
-const likeBtn = document.getElementById("like-btn");
-const likeCount = document.getElementById("like-count");
-let count = Number(localStorage.getItem("likes")) || 0;
-likeCount.textContent = count;
-
-likeBtn.addEventListener("click", () => {
-  count += 1;
-  localStorage.setItem("likes", String(count));
-  likeCount.textContent = count;
-});
