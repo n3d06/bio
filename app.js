@@ -32,7 +32,7 @@ function getCurrentTheme() {
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  const iconHex = theme === "light" ? "202124" : "E8EAED";
+  const iconHex = theme === "light" ? "1E1E1E" : "FFFFFF";
 
   document.getElementById("ublock-icon").src =
     `https://cdn.simpleicons.org/ublockorigin/${iconHex}`;
@@ -41,7 +41,7 @@ function applyTheme(theme) {
     .map(
       (item) => `
         <a class="cell" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
-          <img src="https://cdn.simpleicons.org/${encodeURIComponent(item.icon)}/${iconHex}" width="20" height="20" alt="" loading="lazy" />
+          <img src="https://cdn.simpleicons.org/${encodeURIComponent(item.icon)}/${iconHex}" width="24" height="24" alt="" loading="lazy" />
           <span class="cell-text">
             <span class="cell-name">${esc(item.name)}</span>
             <span class="cell-sub">${esc(item.sub)}</span>

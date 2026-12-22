@@ -1,32 +1,37 @@
+/* Color values come from VS Code's Dark Modern / Light Modern themes. */
 :root {
   color-scheme: dark;
-  --bg: #141517;
-  --surface: #1C1D20;
-  --hover: #24262A;
-  --active: #2C2E33;
-  --line: #2C2E33;
+  --bg: #1F1F1F;               /* editor.background */
+  --line: #2B2B2B;             /* panel.border */
+  --list-hover: #2A2D2E;       /* list.hoverBackground */
+  --toolbar-hover: #5A5D5E50;  /* toolbar.hoverBackground */
 
-  --text: #E8EAED;
-  --muted: #9AA0A6;
-  --accent: #E8EAED;
-  --like-hover-line: #474A52;
+  --text: #CCCCCC;             /* foreground */
+  --strong: #FFFFFF;           /* tab.activeForeground */
+  --muted: #ABABAB;            /* descriptionForeground, raised for small text */
+  --link: #4DAAFC;             /* textLink.foreground */
+  --focus: #0078D4;            /* focusBorder */
+  --badge: #616161;            /* badge.background */
+  --badge-text: #F8F8F8;       /* badge.foreground */
 
-  --font: "Motiva Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 4px;
+  --font: "Segoe WPC", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, "Ubuntu", sans-serif;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #F8F9FA;
-  --surface: #FFFFFF;
-  --hover: #F1F3F4;
-  --active: #E8EAED;
-  --line: #DADCE0;
+  --bg: #FFFFFF;
+  --line: #E5E5E5;
+  --list-hover: #F2F2F2;
+  --toolbar-hover: #B8B8B850;
 
-  --text: #202124;
-  --muted: #5F6368;
-  --accent: #202124;
-  --like-hover-line: #BDC1C6;
+  --text: #3B3B3B;
+  --strong: #1E1E1E;           /* titleBar.activeForeground */
+  --muted: #5A5A5A;            /* lighter than the theme's, to keep two text levels */
+  --link: #005FB8;
+  --focus: #005FB8;
+  --badge: #CCCCCC;
+  --badge-text: #3B3B3B;
 }
 
 *,
@@ -43,8 +48,7 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 14px;
-  line-height: 1.4;
-  -webkit-font-smoothing: antialiased;
+  line-height: 20px;
 }
 
 body {
@@ -66,7 +70,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding-bottom: 22px;
+  padding: 0 12px 22px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -77,30 +81,26 @@ body {
   min-width: 0;
 }
 
-.avatar {
-  width: 68px;
-  height: 68px;
-  display: block;
-  object-fit: cover;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
+.avatar,
 .avatar-fallback {
   width: 68px;
   height: 68px;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.avatar {
+  display: block;
+  object-fit: cover;
+}
+
+.avatar-fallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  color: var(--accent);
+  background: var(--badge);
+  color: var(--badge-text);
   font-size: 24px;
-  font-weight: 700;
-  flex-shrink: 0;
 }
 
 .who-text {
@@ -110,44 +110,35 @@ body {
 .name {
   margin: 0;
   font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  color: var(--text);
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--strong);
 }
 
 .handles {
   margin: 4px 0 0;
-  font-family: var(--mono);
   font-size: 13px;
   color: var(--muted);
 }
 
-/* Theme toggle button */
+/* Toolbar action: no background or border until hovered */
 .theme-btn {
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
   color: var(--text);
   cursor: pointer;
-  user-select: none;
 }
 
 .theme-btn:hover {
-  background: var(--hover);
-  border-color: var(--like-hover-line);
-}
-
-.theme-btn:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
+  background: var(--toolbar-hover);
 }
 
 :root[data-theme="dark"] .icon-moon,
@@ -159,41 +150,40 @@ body {
   display: none;
 }
 
-/* 2-col hairline link table */
+/* List rows: flat until hovered */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: 22px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  overflow: hidden;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.cell {
+.cell,
+.ublock {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  background: var(--surface);
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
   color: var(--text);
   text-decoration: none;
   min-width: 0;
 }
 
-.cell:hover {
-  background: var(--hover);
+.cell:hover,
+.ublock:hover {
+  background: var(--list-hover);
 }
 
-.cell:focus-visible {
-  outline: 1px solid var(--accent);
+.theme-btn:focus-visible,
+.cell:focus-visible,
+.ublock:focus-visible {
+  outline: 1px solid var(--focus);
   outline-offset: -1px;
 }
 
-.cell img {
-  width: 20px;
-  height: 20px;
+.cell img,
+.ublock img {
   display: block;
   flex-shrink: 0;
 }
@@ -202,80 +192,41 @@ body {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
 
-.cell-name {
+/* Whole-pixel line heights keep rows and icons on the pixel grid */
+.cell-name,
+.ublock-name {
   font-size: 15px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--text);
-}
-
-.cell:hover .cell-name {
-  text-decoration: underline;
-  text-decoration-color: var(--muted);
+  line-height: 20px;
+  color: var(--strong);
 }
 
 .cell-sub {
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.3;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* uBlock Origin — separated strip matching neutral theme */
+/* uBlock Origin */
 .ublock {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.ublock:hover {
-  background: var(--hover);
-  border-color: var(--like-hover-line);
-}
-
-.ublock:hover .ublock-name {
-  text-decoration: underline;
-  text-decoration-color: var(--muted);
-}
-
-.ublock:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.ublock img {
-  width: 18px;
-  height: 18px;
-  display: block;
-  flex-shrink: 0;
-}
-
-.ublock-name {
-  font-weight: 600;
+  margin-top: 12px;
 }
 
 .ublock-url {
   margin-left: auto;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
+  font-size: 13px;
+  color: var(--link);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.ublock:hover .ublock-url {
+  text-decoration: underline;
 }
 
 @media (max-width: 460px) {
